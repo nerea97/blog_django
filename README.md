@@ -1,18 +1,37 @@
 # Blog Django
 
-Proyecto base de un blog web desarrollado con Django, para la Diplomatura en
-Inteligencia Artificial - Python (Coderhouse), Preentrega 7.
+Blog web desarrollado con Django, para la Diplomatura en Inteligencia
+Artificial - Python (Coderhouse).
 
 **Autora:** Nerea Onieva
 
 ## Descripción
 
-Este repositorio contiene la estructura inicial de un proyecto Django para
-construir un blog. Incluye la configuración base del proyecto `blog_project`
-y una aplicación llamada `posts`, registrada en `INSTALLED_APPS`.
+Proyecto Django con la app `posts`, registrada en `INSTALLED_APPS`. El sitio
+tiene páginas HTML con herencia de templates, menú de navegación y estilos
+CSS propios cargados como archivos estáticos.
 
-En esta etapa todavía no hay modelos, vistas ni templates propios: el objetivo
-es dejar preparada una base ordenada para las próximas entregas.
+Todavía no usa base de datos: los posts de ejemplo se definen en
+`posts/views.py`.
+
+## Páginas del sitio
+
+| URL | Página | View | Template |
+|---|---|---|---|
+| `/` | Inicio | `inicio` | `posts/inicio.html` |
+| `/posts/` | Publicaciones | `lista_posts` | `posts/lista_posts.html` |
+| `/acerca/` | Acerca de | `acerca` | `posts/acerca.html` |
+
+El flujo de cada página es **Ruta → Vista → Template → Estático**:
+
+1. `blog_project/urls.py` incluye las rutas de la app con
+   `path('', include('posts.urls'))`.
+2. `posts/urls.py` asocia cada URL con una view.
+3. Cada view de `posts/views.py` usa `render()` para devolver su template.
+4. Los templates extienden de `posts/base.html` con
+   `{% extends 'posts/base.html' %}`.
+5. `base.html` usa `{% load static %}` y enlaza
+   `{% static 'posts/css/estilos.css' %}`.
 
 ## Requisitos
 
@@ -103,7 +122,18 @@ blog_django/
     │   └── __init__.py
     ├── models.py
     ├── tests.py
-    └── views.py
+    ├── urls.py
+    ├── views.py
+    ├── templates/
+    │   └── posts/
+    │       ├── base.html
+    │       ├── inicio.html
+    │       ├── lista_posts.html
+    │       └── acerca.html
+    └── static/
+        └── posts/
+            └── css/
+                └── estilos.css
 ```
 
 ## Configuración
@@ -117,7 +147,7 @@ En `blog_project/settings.py`:
 
 ## Aplicaciones
 
-- **posts:** aplicación inicial para manejar las publicaciones del blog.
+- **posts:** aplicación que maneja las páginas y publicaciones del blog.
 
 ## Archivos ignorados
 
