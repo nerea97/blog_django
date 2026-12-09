@@ -1,0 +1,137 @@
+/* ---------- Estilos generales ---------- */
+:root {
+    --color-principal: #0c4b33;   /* verde Django */
+    --color-acento: #44b78b;
+    --color-fondo: #f5f7f6;
+    --color-texto: #1f2933;
+    --color-suave: #5f6b76;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: "Segoe UI", Roboto, Arial, sans-serif;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    line-height: 1.6;
+}
+
+/* ---------- Encabezado y menú ---------- */
+.encabezado {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 32px;
+    background-color: var(--color-principal);
+}
+
+.logo {
+    color: #ffffff;
+    font-size: 1.4rem;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.menu a {
+    color: #ffffff;
+    text-decoration: none;
+    margin-left: 20px;
+    padding: 6px 12px;
+    border-radius: 6px;
+}
+
+.menu a:hover {
+    background-color: var(--color-acento);
+}
+
+/* ---------- Contenido ---------- */
+.contenido {
+    max-width: 860px;
+    margin: 40px auto;
+    padding: 0 20px;
+}
+
+h1 {
+    color: var(--color-principal);
+    font-size: 2.2rem;
+    margin-bottom: 8px;
+}
+
+h2 {
+    color: var(--color-principal);
+    margin-top: 0;
+}
+
+.bajada {
+    color: var(--color-suave);
+    font-size: 1.15rem;
+}
+
+.hero {
+    text-align: center;
+    padding: 40px 0;
+}
+
+.boton {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 10px 22px;
+    background-color: var(--color-acento);
+    color: #ffffff;
+    text-decoration: none;
+    border-radius: 6px;
+    font-weight: bold;
+}
+
+.boton:hover {
+    background-color: var(--color-principal);
+}
+
+/* ---------- Tarjetas de secciones y posts ---------- */
+.tarjeta {
+    background-color: #ffffff;
+    border-left: 5px solid var(--color-acento);
+    border-radius: 8px;
+    padding: 20px 24px;
+    margin: 20px 0;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+}
+
+.tag {
+    display: inline-block;
+    margin-right: 6px;
+    padding: 2px 10px;
+    background-color: #e3f4ec;
+    color: var(--color-principal);
+    border-radius: 12px;
+    font-size: 0.85rem;
+}
+
+/* ---------- Pie de página ---------- */
+.pie {
+    text-align: center;
+    padding: 20px;
+    color: var(--color-suave);
+    font-size: 0.9rem;
+}
+
+/* ---------- Pantallas chicas ---------- */
+@media (max-width: 600px) {
+    .encabezado {
+        padding: 16px;
+    }
+
+    .menu a {
+        margin-left: 0;
+        margin-right: 8px;
+    }
+
+    h1 {
+        font-size: 1.8rem;
+    }
+}
