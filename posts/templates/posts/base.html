@@ -1,0 +1,31 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Blog de Nerea{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'posts/css/estilos.css' %}">
+</head>
+<body>
+    <!-- Encabezado y menú de navegación, compartidos por todas las páginas -->
+    <header class="encabezado">
+        <a class="logo" href="{% url 'posts:inicio' %}">Blog de Nerea</a>
+        <nav class="menu">
+            <a href="{% url 'posts:inicio' %}">Inicio</a>
+            <a href="{% url 'posts:lista_posts' %}">Posts</a>
+            <a href="{% url 'posts:acerca' %}">Acerca de</a>
+        </nav>
+    </header>
+
+    <!-- Cada página hija inserta su contenido en este bloque -->
+    <main class="contenido">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="pie">
+        <p>Blog de Nerea · Proyecto Django · Coderhouse</p>
+    </footer>
+</body>
+</html>
