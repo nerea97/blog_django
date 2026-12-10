@@ -18,7 +18,22 @@
         Este blog empezó como un programa de consola en Python y hoy es una
         aplicación web hecha con Django. Cada etapa del curso le sumó algo
         nuevo: estructuras de datos, funciones, módulos, clases y, ahora,
-        páginas HTML con estilos propios.
+        páginas HTML con estilos propios. Ahora los posts se guardan en una
+        base de datos y se administran desde el panel de Django.
     </p>
+</section>
+
+<!-- Últimos posts publicados, traídos de la base de datos -->
+<section>
+    <h2>Últimas publicaciones</h2>
+    {% for post in ultimos_posts %}
+    <article class="tarjeta">
+        <h3>{{ post.titulo }}</h3>
+        <p class="meta">{{ post.fecha_creacion|date:"j \d\e F \d\e Y" }}</p>
+        <p>{{ post.contenido|truncatewords:25 }}</p>
+    </article>
+    {% empty %}
+    <p>Todavía no hay publicaciones.</p>
+    {% endfor %}
 </section>
 {% endblock %}

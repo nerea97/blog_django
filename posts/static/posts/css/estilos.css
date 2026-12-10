@@ -112,6 +112,17 @@ h2 {
     font-size: 0.85rem;
 }
 
+h3 {
+    color: var(--color-principal);
+    margin-top: 0;
+}
+
+.meta {
+    color: var(--color-suave);
+    font-size: 0.9rem;
+    margin-top: -6px;
+}
+
 /* ---------- Pie de página ---------- */
 .pie {
     text-align: center;

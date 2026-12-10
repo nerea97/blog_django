@@ -1,28 +1,15 @@
 from django.shortcuts import render
 
-# Posts de ejemplo (todavía sin base de datos, se guardan en memoria)
-POSTS = [
-    {
-        "titulo": "Primeros pasos con Python",
-        "contenido": "Cómo empezar a programar con Python desde cero.",
-        "tags": ["Python", "Principiantes"],
-    },
-    {
-        "titulo": "Cómo la IA puede optimizar procesos logísticos",
-        "contenido": "Ideas para aplicar IA en el picking y el despacho.",
-        "tags": ["IA", "Automatización", "Logística"],
-    },
-    {
-        "titulo": "Organizando datos con diccionarios",
-        "contenido": "Los diccionarios guardan datos con pares clave-valor.",
-        "tags": ["Python", "Diccionarios"],
-    },
-]
+from .models import Post
 
 
 def inicio(request):
-    """Página de inicio del blog."""
-    return render(request, "posts/inicio.html")
+    """Página de inicio: muestra los 3 últimos posts publicados."""
+    ultimos_posts = Post.objects.filter(estado="publicado").order_by(
+        "-fecha_creacion"
+    )[:3]
+    context = {"ultimos_posts": ultimos_posts}
+    return render(request, "posts/inicio.html", context)
 
 
 def acerca(request):
@@ -31,5 +18,9 @@ def acerca(request):
 
 
 def lista_posts(request):
-    """Página que muestra la lista de publicaciones."""
-    return render(request, "posts/lista_posts.html", {"posts": POSTS})
+    """Lista de publicaciones: consulta los posts publicados con el ORM."""
+    posts = Post.objects.filter(estado="publicado").order_by("-fecha_creacion")
+    context = {
+        "posts": posts
+    }
+    return render(request, "posts/lista_posts.html", context)
